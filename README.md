@@ -1,70 +1,79 @@
-# Getting Started with Create React App
+<p align="center"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="docs/banner-light-mobile.svg"><source media="(max-width: 767px)" srcset="docs/banner-dark-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="docs/banner-light.svg"><img src="docs/banner-dark.svg" width="100%" alt="Tareas Umb / Web: Interfaz en React para crear, completar y eliminar tareas."></picture></p>
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend de un taller de desarrollo web: una lista de tareas en React que guarda todo a través de una API propia. El backend está en **[umb-web-taller](https://github.com/Gerson896/umb-web-taller)**.
 
-## Available Scripts
+<p align="center"><img src="docs/captura.png" width="80%" alt="Lista de tareas con filtros, tareas pendientes y completadas"></p>
 
-In the project directory, you can run:
+## Qué hace
 
-### `npm start`
+- Crea, completa y elimina tareas guardadas en la API.
+- Filtra por todas, pendientes o completadas, y cuenta las que faltan.
+- Informa mientras carga y, si la API falla, avisa y permite reintentar.
+- Se adapta al móvil y se puede usar con teclado y lector de pantalla.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Arquitectura
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```mermaid
+flowchart LR
+    U[Usuario] --> A[App.js<br/>interfaz y estado]
+    A --> S[api.js<br/>peticiones]
+    S -->|fetch| B[API en PHP]
+    B --> P[(PostgreSQL)]
+    B -->|JSON| S
+```
 
-### `npm test`
+| Acción | Función en `api.js` | Petición |
+|---|---|---|
+| Cargar la lista | `listarTareas` | `GET /` |
+| Agregar | `crearTarea` | `POST /` |
+| Completar | `actualizarTarea` | `PATCH /` |
+| Eliminar | `eliminarTarea` | `DELETE /?id=` |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant A as App.js
+    participant B as API
+    A->>B: GET / al iniciar
+    B-->>A: Lista de tareas
+    U->>A: Escribe un título y pulsa Agregar
+    A->>B: POST / con el título
+    B-->>A: Tarea creada
+    A->>U: Aparece al principio de la lista
+```
 
-### `npm run build`
+## Ejecutarlo en local
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Necesitas Node.js y la [API](https://github.com/Gerson896/umb-web-taller) en marcha.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+git clone https://github.com/Gerson896/umb-frontend-react.git
+cd umb-frontend-react
+npm install
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Para usar tu propia API, copia `.env.example` como `.env.local` y cambia `REACT_APP_API_URL`. La aplicación abre en `http://localhost:3000`.
 
-### `npm run eject`
+| Comando | Para qué |
+|---|---|
+| `npm start` | Servidor de desarrollo |
+| `npm test` | Pruebas de la interfaz |
+| `npm run build` | Versión de producción en `build/` |
+| `npm run deploy` | Publica `build/` en la rama `gh-pages` |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+El flujo de `.github/workflows/static.yml` prueba, compila y publica la aplicación en GitHub Pages con cada cambio en `main`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Estructura
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```text
+└── src/
+    ├── App.js        Interfaz y estado
+    ├── api.js        Comunicación con la API
+    ├── App.test.js   Pruebas
+    └── App.css       Estilos
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+<p align="center"><a href="https://github.com/Gerson896">Gerson Chamorro</a> · <a href="https://gerson-chamorro-portfolio.web.app/">Portafolio</a></p>

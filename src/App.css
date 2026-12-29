@@ -1,38 +1,28 @@
-.App {
-  text-align: center;
-}
+:root { --tinta: #111; --suave: #666; --linea: #dcdcd8; --error: #b3261e; }
+body { background: #f4f4f2; color: var(--tinta); }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+.app { max-width: 620px; margin: 3rem auto; padding: 1.5rem; background: #fff; border: 1px solid var(--linea); border-radius: 10px; }
+.app header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.app h1 { margin: 0; font-size: 1.6rem; }
+.app header p, .vacio { color: var(--suave); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+.app button { padding: .55rem .9rem; border: 1px solid var(--tinta); border-radius: 6px; background: #fff; color: var(--tinta); font: inherit; cursor: pointer; }
+.app button:disabled { opacity: .45; cursor: default; }
+.app :focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px; }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+.nueva { display: flex; gap: .5rem; margin: 1rem 0; }
+.nueva input { flex: 1; min-width: 0; padding: .6rem .75rem; border: 1px solid #8a8a86; border-radius: 6px; font: inherit; }
+.nueva button, .filtros button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; }
 
-.App-link {
-  color: #61dafb;
-}
+.app ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+.app li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--linea); }
+.app li label { display: flex; align-items: center; gap: .75rem; min-width: 0; cursor: pointer; }
+.app li span { overflow-wrap: anywhere; }
+.app li input { width: 1.15rem; height: 1.15rem; flex: none; accent-color: var(--tinta); }
+.hecha span { color: var(--suave); text-decoration: line-through; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+.error { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; padding: .75rem 1rem; border-left: 4px solid var(--error); background: #fdf1f0; color: var(--error); }
+.vacio { text-align: center; padding: 1.5rem 0; }
+
+@media (max-width: 660px) { .app { margin: 0; min-height: 100vh; border: 0; border-radius: 0; box-sizing: border-box; } }
